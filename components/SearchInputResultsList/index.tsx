@@ -14,6 +14,7 @@ import {
 } from './SearchInputResultsList.styled';
 import { SearchCollection, SearchAuthor } from '../../services/search';
 import { Template } from '../../services/templates';
+import { getTemplateImage } from '../../utils/template-image';
 import TemplateIcon from '../TemplateIcon';
 import CollectionIcon from '../CollectionIcon';
 import AvatarIcon from '../AvatarIcon';
@@ -137,7 +138,7 @@ const SearchInputResultsList = ({
             name,
             template_id,
             collection: { collection_name },
-            immutable_data: { image, img, video },
+            immutable_data,
           },
           i
         ) => {
@@ -154,8 +155,8 @@ const SearchInputResultsList = ({
               key={name}>
               <TemplateIcon
                 name={name}
-                image={image || img}
-                video={video}
+                image={getTemplateImage(immutable_data)}
+                video={immutable_data?.video}
                 margin="0 12px 0 0"
               />
               <ResultItemName>{name}</ResultItemName>

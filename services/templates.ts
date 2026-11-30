@@ -2,6 +2,7 @@ import { getFromApi } from '../utils/browser-fetch';
 import { Sale, getLowestPriceAsset } from './sales';
 import { addPrecisionDecimal, toQueryString } from '../utils/';
 import { TOKEN_SYMBOL, PAGINATION_LIMIT } from '../utils/constants';
+import { getTemplateImage } from '../utils/template-image';
 import { Collection } from './collections';
 
 export type SchemaFormat = {
@@ -89,8 +90,9 @@ type formatTemplatesWithLowPriceAndAssetCountProps = {
  * Some collections use 'img' instead of the standard 'image' attribute.
  */
 const normalizeTemplate = (template: Template): Template => {
-  if (template.immutable_data && !template.immutable_data.image && template.immutable_data.img) {
-    template.immutable_data.image = template.immutable_data.img;
+  const image = getTemplateImage(template.immutable_data);
+  if (template.immutable_data && image) {
+    template.immutable_data.image = image;
   }
   return template;
 };
@@ -218,7 +220,9 @@ export const getAllTemplatesByCollection = async ({
         hasResults = false;
       }
 
-      templates = templates.concat(templatesResponse.data.map(normalizeTemplate));
+      templates = templates.concat(
+        templatesResponse.data.map(normalizeTemplate)
+      );
       page += 1;
     }
 
@@ -508,7 +512,9 @@ export const getTemplatesFromTemplateIds = async (
       }
 
       page += 1;
-      templates = templates.concat(templatesResponse.data.map(normalizeTemplate));
+      templates = templates.concat(
+        templatesResponse.data.map(normalizeTemplate)
+      );
     } catch (e) {
       throw new Error(e);
     }
@@ -588,7 +594,9 @@ export const getAllCreationsByCreator = async ({
         hasResults = false;
       }
 
-      templates = templates.concat(templatesResponse.data.map(normalizeTemplate));
+      templates = templates.concat(
+        templatesResponse.data.map(normalizeTemplate)
+      );
       page += 1;
     }
 
