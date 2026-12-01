@@ -21,6 +21,7 @@ import {
 } from '../../utils/constants';
 import { addPrecisionDecimal } from '../../utils';
 import { Template } from '../../services/templates';
+import { getTemplateImage } from '../../utils/template-image';
 import { getLowestPriceAsset } from '../../services/sales';
 import { getCachedFiles } from '../../services/upload';
 
@@ -33,11 +34,13 @@ const SearchTemplateCard = ({ template }: Props): JSX.Element => {
     template_id,
     name,
     collection: { collection_name, img, name: collectionDisplayName },
-    immutable_data: { image, video, glbthumb },
+    immutable_data: { video, glbthumb },
     max_supply,
     issued_supply,
     created_at_time,
   } = template;
+  // Search results come straight from the search index, so resolve 'img' here too
+  const image = getTemplateImage(template.immutable_data);
 
   const [templateVideoSrc, setTemplateVideoSrc] = useState<string>('');
   const [templateImgSrc, setTemplateImgSrc] = useState<string>('');
